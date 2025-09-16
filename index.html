@@ -2,12 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <!-- fixed viewport typo -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Email Template</title>
 
   <style>
-    /* ===== Base styles from tutor (kept) ===== */
     body{
       margin: 0;
       padding: 0;
@@ -25,7 +23,6 @@
 
     /* Header: simple gradient + small logo, centered */
     .email-header{
-      /* updated background for a clean, modern look */
       background: linear-gradient(135deg, #0d6efd 0%, #6fb3ff 100%);
       color: #ffffff;
       text-align: center;
@@ -53,7 +50,7 @@
       color: #333333;
       line-height: 1.6;
       font-size: 16px;
-      word-wrap: break-word;
+      word-wrap: break-word; /* ok */
     }
     .email-body h2{
       color: #0d6efd;
@@ -61,7 +58,6 @@
       margin-top: 0px;
     }
 
-    /* Button stays compact on all sizes (no forced full-width) */
     .email-body a.button{
       display: inline-block;
       padding: 12px 25px;
@@ -71,8 +67,8 @@
       text-decoration: none;
       border-radius: 6px;
       font-weight: bold;
-      white-space: nowrap;      /* prevents wrapping that can look too big */
-      max-width: 100%;          /* avoids overflow on very small screens */
+      white-space: nowrap;
+      max-width: 100%;
     }
     .email-body a.button:hover{
       background-color: #0b5ed7;
@@ -98,82 +94,60 @@
       border-bottom-color: currentColor;
     }
 
-    /* ===== Breakpoints (kept as in tutor’s template, with small tweaks) ===== */
-
-    /* Extra small devices (phones, 600px and down) */
-    @media screen and (max-width: 600px) {
+    /* 1) Extra small: phones, 600px and down */
+    @media (max-width: 600px){
       .email-container{
         width: 100% !important;
-        margin: 0;               /* typical email clients go edge-to-edge on mobile */
+        margin: 16px 0;
         border-radius: 0;
       }
+      .email-header{ padding: 18px 14px; }
+      .email-header h1{ font-size: 20px !important; }
       .email-body{
-        padding: 15px !important;
+        padding: 16px !important;
+        font-size: 15px !important;
+        line-height: 1.7 !important;
       }
-      .email-header h1{
-        font-size: 20px !important;
-      }
-      /* keep button compact (no width:100%) */
+      .email-body h2{ font-size: 18px !important; }
+      
       .email-body a.button{
+        text-align: center;
         padding: 11px 20px;
         font-size: 15px;
       }
+      .email-footer{ font-size: 13px; padding: 14px 10px; }
     }
 
-    /* Small devices (portrait tablets and large phones, 600px and up) */
-    @media screen and (min-width: 600px) {
-      .email-container{
-        width: 90% !important;
-      }
-      .email-body{
-        padding: 20px !important;
-      }
-      .email-header h1{
-        font-size: 22px !important;
-      }
+    /* 2) Small: 601–767.98px */
+    @media (min-width: 601px) and (max-width: 767.98px){
+      .email-container{ width: 92% !important; }
+      .email-header h1{ font-size: 22px !important; }
+      .email-body{ padding: 20px !important; }
+      .email-body h2{ font-size: 19px !important; }
     }
 
-    /* Medium devices (landscape tablets, 768px and up) */
-    @media screen and (min-width: 768px) {
-      .email-container{
-        width: 100% !important;
-      }
-      .email-body{
-        padding: 25px !important;
-      }
-      .email-header h1{
-        font-size: 24px !important;
-      }
+    /* 3) Medium: 768–991.98px */
+    @media (min-width: 768px) and (max-width: 991.98px){
+      .email-container{ width: 96% !important; }
+      .email-header h1{ font-size: 24px !important; }
+      .email-body{ padding: 24px !important; font-size: 16px !important; }
+      .email-body h2{ font-size: 20px !important; }
     }
 
-    /* Large devices (laptops/desktops, 992px and up) */
-    @media screen and (min-width: 992px) {
-      .email-container{
-        width: 750px !important;
-      }
-      .email-body{
-        padding: 30px !important;
-        font-size: 18px !important;
-        line-height: 1.8 !important;
-      }
-      .email-header h1{
-        font-size: 28px !important;
-      }
+    /* 4) Large: 992–1199.98px */
+    @media (min-width: 992px) and (max-width: 1199.98px){
+      .email-container{ width: 740px !important; }
+      .email-header h1{ font-size: 26px !important; }
+      .email-body{ padding: 28px !important; font-size: 17px !important; line-height: 1.75 !important; }
+      .email-body h2{ font-size: 21px !important; }
     }
 
-    /* Extra large devices (1200px and up) */
-    @media screen and (min-width: 1200px) {
-      .email-container{
-        width: 800px !important;
-      }
-      .email-body{
-        padding: 30px !important;
-        font-size: 18px !important;
-        line-height: 1.8 !important;
-      }
-      .email-header h1{
-        font-size: 28px !important;
-      }
+    /* 5) Extra large: >= 1200px */
+    @media (min-width: 1200px){
+      .email-container{ width: 800px !important; }
+      .email-header h1{ font-size: 28px !important; }
+      .email-body{ padding: 30px !important; font-size: 18px !important; line-height: 1.8 !important; }
+      .email-body h2{ font-size: 22px !important; }
     }
   </style>
 </head>
